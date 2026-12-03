@@ -1,0 +1,20 @@
+:root {
+  color-scheme: dark;
+
+  --color-obsidian: #101113;
+  --color-graphite: #1c1e21;
+  --color-ivory: #f2f0ea;
+  --color-champagne: #b99a68;
+  --color-muted: #929292;
+  --color-white: #fff;
+  --color-line-dark: rgb(242 240 234 / 16%);
+  --color-line-light: rgb(16 17 19 / 16%);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope', Arial, sans-serif;
+
+  --container-width: 1440px;
+  --container-gutter: clamp(24px, 7.2vw, 112px);
+  --header-height: 92px;
+  --transition-standard: 220ms ease;
+}
