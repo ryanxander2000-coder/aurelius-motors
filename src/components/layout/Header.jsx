@@ -1,4 +1,6 @@
+
 import { useEffect, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import { navigationLinks } from '../../data/navigation.js'
 import PageContainer from './PageContainer.jsx'
 
@@ -17,6 +19,7 @@ function Header() {
 
     updateHeader()
     window.addEventListener('scroll', updateHeader, { passive: true })
+
     return () => window.removeEventListener('scroll', updateHeader)
   }, [])
 
@@ -28,19 +31,21 @@ function Header() {
     }
 
     window.addEventListener('keydown', closeMenuOnEscape)
+
     return () => window.removeEventListener('keydown', closeMenuOnEscape)
   }, [])
 
   return (
     <header className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
       <PageContainer className="header-inner">
-        <a className="wordmark" href="#top" aria-label="Aurelius Motors home">
+
+        <Link className="wordmark" to="/" aria-label="Aurelius Motors home">
           <span className="wordmark-name">Aurelius</span>
           <span className="wordmark-caption">MOTORS</span>
-        </a>
+        </Link>
 
         <button
-          className="menu-toggle"
+          className="menu-toggle glass-control"
           type="button"
           aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={isMenuOpen}
@@ -52,23 +57,30 @@ function Header() {
         </button>
 
         <nav
-          className={`primary-navigation${isMenuOpen ? ' is-open' : ''}`}
+          className={`primary-navigation glass-navigation${isMenuOpen ? ' is-open' : ''}`}
           id="primary-navigation"
           aria-label="Primary navigation"
         >
           {navigationLinks.map((link) => (
-            <a key={link.label} href={link.href} onClick={closeMenu}>
+            <NavLink
+              key={link.label}
+              to={link.href}
+              onClick={closeMenu}
+              end={link.href === '/'}
+            >
               {link.label}
-            </a>
+            </NavLink>
           ))}
         </nav>
-        <a
-          className="header-enquiry"
-          href="#collection"
+
+        <Link
+          className="header-enquiry glass-button"
+          to="/collection"
           onClick={closeMenu}
         >
           Explore Collection <span aria-hidden="true">↗</span>
-        </a>
+        </Link>
+
       </PageContainer>
     </header>
   )
