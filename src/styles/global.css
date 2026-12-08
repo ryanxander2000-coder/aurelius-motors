@@ -225,3 +225,12 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+.aurelius-enquiry-form { display:grid; gap:16px; max-width:620px; margin:36px 0; padding:clamp(22px,4vw,36px); border:1px solid var(--line); background:var(--surface,rgba(255,255,255,.035)); }
+.aurelius-enquiry-form label { display:grid; gap:8px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+.aurelius-enquiry-form input,.aurelius-enquiry-form textarea { width:100%; padding:13px 14px; border:1px solid var(--line); background:rgba(0,0,0,.2); color:inherit; font:inherit; letter-spacing:normal; text-transform:none; }
+.aurelius-enquiry-form textarea { resize:vertical; }
+.aurelius-enquiry-form button:disabled { opacity:.55; cursor:wait; }
+.aurelius-enquiry-form [role=status] { min-height:1.5em; font-size:13px; }
+.aurelius-honeypot { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
